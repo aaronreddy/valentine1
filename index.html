@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #7a0000, #b3002d, #ff1a4d, #ff4d6d);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    overflow:hidden;
+}
+
+/* Animated gradient */
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating hearts background */
+.heart-bg{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation: float 8s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh) scale(0.8); opacity:0;}
+    10%{opacity:0.9;}
+    100%{transform:translateY(-10vh) scale(1.4); opacity:0;}
+}
+
+/* Card */
+.card{
+    background:white;
+    padding:55px 45px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 30px 70px rgba(0,0,0,0.3);
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    font-family:'Dancing Script', cursive;
+    font-size:50px;
+    margin-bottom:10px;
+    color:#b3002d;
+}
+
+p{
+    font-size:18px;
+    margin-bottom:30px;
+    color:#555;
+}
+
+/* Buttons */
+.btn{
+    padding:13px 30px;
+    margin:10px;
+    font-size:16px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+/* YES button */
+.yes{
+    background:#ff0033;
+    color:white;
+    box-shadow:0 0 20px rgba(255,0,60,0.8);
+}
+
+.yes:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 35px rgba(255,0,60,1);
+}
+
+/* NO button */
+.no{
+    background:#eee;
+    position:relative;
+}
+
+</style>
+</head>
+<body>
+
+<div class="heart-bg" id="heart-bg"></div>
+
+<div class="card">
+    <h1>Will You Be My Valentine? ❤️</h1>
+    <p>I made something special just for you, hehe...</p>
+
+    <button class="btn yes" onclick="goToLetter()">Yes 💖</button>
+    <button class="btn no" onmouseover="moveButton(this)">No 😢</button>
+</div>
+
+<script>
+
+/* Go to letter page */
+function goToLetter(){
+    window.location.href = "letter.html";
+}
+
+/* Funny moving NO button */
+function moveButton(button){
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    button.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+/* Floating hearts generator */
+const heartContainer = document.getElementById("heart-bg");
+const emojis = ["❤️","💖","💘","💕"];
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (5 + Math.random()*5) + "s";
+    heart.style.fontSize = (15 + Math.random()*20) + "px";
+    heartContainer.appendChild(heart);
+
+    setTimeout(()=>heart.remove(), 8000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
